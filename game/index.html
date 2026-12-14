@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071821">
+  <title>Nightbloom · Keepers of the Fen</title>
+  <link rel="stylesheet" href="grove.css">
+</head>
+<body>
+<main id="stage" aria-label="Nightbloom tactics">
+  <canvas id="field" width="1280" height="800" tabindex="0" aria-label="Isometric battlefield. Use the arrows to move the cursor and Enter to select."></canvas>
+  <header>
+    <div id="brand"><span data-icon="crest"></span><div><h1>Nightbloom</h1><div id="chapter"></div></div></div>
+    <div id="order"><div class="queue-caption"><span id="round"></span><b>Turn order</b></div><div id="queue"></div></div>
+    <div id="tools">
+      <button id="undo" aria-label="Undo move (Z)" title="Undo move · Z" data-icon="undo"></button>
+      <button id="sound" aria-label="Music and effects (M)" title="Music and effects · M" data-icon="mute"></button>
+      <button id="guide" aria-label="Field guide (H)" title="Field guide · H" data-icon="book"></button>
+      <button id="menu" aria-label="Campaign menu" title="Campaign menu" data-icon="menu"></button>
+    </div>
+  </header>
+  <div id="objective"><span data-icon="blight"></span><span>Clear the blight</span><b id="kills"></b></div>
+  <section id="sheet" aria-label="Active unit">
+    <div class="ornament"></div>
+    <div id="portrait"><canvas width="580" height="334" id="hero"></canvas><div id="blessing" hidden></div><div id="phase">Your turn</div></div>
+    <div id="nameplate"><h2 id="name"></h2><div id="role"></div></div>
+    <div id="vitals"><span data-icon="heart"></span><div id="health"></div><b id="hp"></b></div>
+    <div id="stats"></div>
+    <div class="rule"><i></i><span id="actionLabel">Actions</span><i></i></div>
+    <div id="abilities"></div>
+    <div id="dewline"><div id="dew"></div><span id="dewlabel">Shared dew</span></div>
+    <button id="pass" type="button"><span data-icon="guard"></span><b>Guard &amp; pass</b><kbd>Space</kbd></button>
+    <div class="ornament foot"></div>
+  </section>
+  <div id="bottom">
+    <div id="legend"><span><i class="marker mint"></i>Move</span><span><i class="marker rose"></i>Target</span><span><i class="marker sun"></i>Nectar</span><button id="threat" title="Show all enemy threat zones · T"><span data-icon="eye"></span>Threats <kbd>T</kbd></button></div>
+    <div id="readout" aria-live="polite"></div>
+  </div>
+  <div id="toast" role="status"></div>
+  <div id="modal" hidden><article role="dialog" aria-modal="true" aria-labelledby="dialogtitle" id="dialog"></article></div>
+</main>
+<script src="groves.js"></script>
+<script src="pathfinding.js"></script>
+<script src="battle.js"></script>
+<script src="intent.js"></script>
+<script src="paint.js"></script>
+<script src="creatures.js"></script>
+<script src="forest.js"></script>
+<script src="island.js"></script>
+<script src="icons.js"></script>
+<script src="stage.js"></script>
+<script src="music.js"></script>
+<script src="spells.js"></script>
+<script src="panel.js"></script>
+<script src="campaign.js"></script>
+<script src="controls.js"></script>
+</body>
+</html>
